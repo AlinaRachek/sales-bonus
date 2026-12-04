@@ -6,6 +6,15 @@
  */
 function calculateSimpleRevenue(purchase, _product) {
    // @TODO: Расчет выручки от операции
+   // purchase — это одна из записей в поле items из чека в data.purchase_records
+   // _product — это продукт из коллекции data.products
+    const { discount, sale_price, quantity } = purchase;
+
+    const discountRate = discount / 100;
+    const fullPrice = sale_price * quantity;
+    const revenue = fullPrice * (1 - discountRate);
+    
+    return revenue;
 }
 
 /**
@@ -17,6 +26,17 @@ function calculateSimpleRevenue(purchase, _product) {
  */
 function calculateBonusByProfit(index, total, seller) {
     // @TODO: Расчет бонуса от позиции в рейтинге
+    const { profit } = seller;
+
+    if (index === total -1) {
+        return 0;
+    } else if (index === 0) {
+        return profit * 0.15;
+    } else if (index === 1 || index === 2) {
+        return profit * 0.10;
+    } else {
+        return profit * 0.05;
+    }
 }
 
 /**
@@ -27,7 +47,10 @@ function calculateBonusByProfit(index, total, seller) {
  */
 function analyzeSalesData(data, options) {
     // @TODO: Проверка входных данных
-
+    const { calculateRevenue, calculateBonus } = options; // Сюда передадим функции для расчётов
+    if (!data) {
+        throw new Error('Данные не переданы');
+    }
     // @TODO: Проверка наличия опций
 
     // @TODO: Подготовка промежуточных данных для сбора статистики
